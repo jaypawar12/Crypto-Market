@@ -1,73 +1,120 @@
-# React + TypeScript + Vite
+# SnepiTech Crypto Market Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive cryptocurrency market dashboard built with React, TypeScript, and Vite. This application provides real-time cryptocurrency data and analytics using the CoinGecko API, featuring a sleek dark theme with gradient styling.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Real-time Data**: Fetches live cryptocurrency market data from CoinGecko API
+- **Responsive Design**: Optimized for desktop and mobile devices
+- **Modern UI**: Dark gradient theme with TailwindCSS styling
+- **TypeScript**: Fully typed for better development experience
+- **Fast Development**: Powered by Vite for lightning-fast builds and HMR
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend Framework**: React 19
+- **Language**: TypeScript
+- **Build Tool**: Vite
+- **Styling**: TailwindCSS 4
+- **HTTP Client**: Axios
+- **Linting**: ESLint with TypeScript support
+- **Icons**: Heroicons (via SVG)
 
-## Expanding the ESLint configuration
+## 📋 Prerequisites
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Before running this project, make sure you have the following installed:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Node.js** (version 18 or higher)
+- **npm** or **yarn** package manager
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🔧 Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/your-username/snepitech-app.git
+   cd snepitech-app
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**:
+   ```bash
+   npm run dev
+   ```
+
+4. **Open your browser** and navigate to `http://localhost:5173`
+
+## 📜 Available Scripts
+
+- `npm run dev` - Start the development server with hot reload
+- `npm run build` - Build the project for production
+- `npm run preview` - Preview the production build locally
+- `npm run lint` - Run ESLint to check for code issues
+
+## 🏗️ Project Structure
+
+```
+src/
+├── Components/
+│   ├── Header.tsx          # Application header with logo and title
+│   ├── TableContainer.tsx  # Main table wrapper component
+│   └── TableData.tsx       # Table rows for crypto data
+├── Services/
+│   └── cryptoService.ts    # API service for CoinGecko integration
+├── Types/
+│   └── cryptoType.ts       # TypeScript interfaces for crypto data
+├── assets/
+│   └── react.svg           # React logo asset
+├── App.tsx                 # Main application component
+├── index.css               # Global styles and Tailwind imports
+└── main.tsx                # Application entry point
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🌐 API Integration
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+This application uses the [CoinGecko API](https://www.coingecko.com/en/api) to fetch cryptocurrency market data. The API provides:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- Current prices in USD
+- Market capitalization
+- 24-hour price changes
+- Trading volumes
+- And more market metrics
+
+**Note**: The free tier of CoinGecko API has rate limits. For production use, consider upgrading to a paid plan.
+
+## 🎨 Styling
+
+The application uses TailwindCSS for styling with a custom dark theme featuring:
+
+- Gradient backgrounds (gray-900 to gray-950)
+- Blue to purple accent colors
+- Responsive grid layouts
+- Modern card designs
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- [CoinGecko API](https://www.coingecko.com/) for providing cryptocurrency data
+- [React](https://reactjs.org/) for the UI framework
+- [Vite](https://vitejs.dev/) for the build tool
+- [TailwindCSS](https://tailwindcss.com/) for the styling framework
+
+---
+
+Built with ❤️ using React and TypeScript
